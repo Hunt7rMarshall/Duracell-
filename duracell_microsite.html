@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accenture × Duracell — SAP S/4HANA Technical Migration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --copper: #C47A35;
+    --copper-light: #D9934E;
+    --copper-dark: #8F531A;
+    --coal: #111010;
+    --charcoal: #1C1917;
+    --dark: #242120;
+    --mid: #3A3532;
+    --surface: #2A2724;
+    --warm-white: #F5F0EB;
+    --off-white: #EDE8E1;
+    --muted: #9B9189;
+    --border: rgba(196,122,53,0.18);
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-serif: 'DM Serif Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--coal);
+    color: var(--warm-white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 64px;
+    background: rgba(17,16,16,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+
+  .nav-brand {
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .acn-logo {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: var(--warm-white);
+  }
+
+  .acn-logo span { color: var(--copper); }
+
+  .nav-divider {
+    width: 1px; height: 20px;
+    background: var(--border);
+  }
+
+  .nav-client {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--copper); }
+
+  .nav-cta {
+    background: var(--copper);
+    color: var(--coal) !important;
+    padding: 8px 20px;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--copper-light) !important; color: var(--coal) !important; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 3rem 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 40%, rgba(196,122,53,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 80% at 20% 80%, rgba(196,122,53,0.06) 0%, transparent 60%);
+  }
+
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(196,122,53,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(196,122,53,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: var(--copper);
+  }
+
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(64px, 8vw, 120px);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    color: var(--warm-white);
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-headline .copper { color: var(--copper); }
+
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 600px;
+    position: relative;
+    margin-bottom: 3rem;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; align-items: center;
+    position: relative;
+  }
+
+  .btn-primary {
+    background: var(--copper);
+    color: var(--coal);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border: none; border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--copper-light); transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--warm-white);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border: 1px solid rgba(245,240,235,0.2);
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--copper); color: var(--copper); }
+
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 2.5rem;
+    position: relative;
+  }
+
+  .hero-stat {
+    padding-right: 2rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .hero-stat:last-child { border-right: none; padding-left: 2rem; padding-right: 0; }
+  .hero-stat:not(:first-child) { padding-left: 2rem; }
+
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 48px;
+    line-height: 1;
+    color: var(--copper);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section {
+    padding: 6rem 3rem;
+  }
+
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .section-eyebrow::before {
+    content: ''; display: block;
+    width: 28px; height: 1px; background: var(--copper);
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.1;
+    color: var(--warm-white);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--copper); }
+
+  .section-body {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 640px;
+    line-height: 1.8;
+  }
+
+  .two-col {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+
+  .three-col {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* ─── BURNING PLATFORM ─── */
+  #challenge {
+    background: var(--charcoal);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .urgency-bar {
+    background: linear-gradient(90deg, var(--copper-dark), var(--copper));
+    padding: 1rem 3rem;
+    display: flex; align-items: center; gap: 1.5rem;
+    margin: -6rem -3rem 4rem;
+    position: relative;
+  }
+
+  .urgency-icon {
+    font-size: 22px;
+  }
+
+  .urgency-text {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: var(--coal);
+  }
+
+  .urgency-text span {
+    font-weight: 800;
+    font-size: 16px;
+  }
+
+  .countdown-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--copper);
+    padding: 2rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+
+  .countdown-box:hover { border-color: var(--copper); transform: translateX(4px); }
+
+  .countdown-box::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 60%; height: 100%;
+    background: radial-gradient(ellipse at right, rgba(196,122,53,0.05), transparent 70%);
+  }
+
+  .countdown-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 0.5rem;
+  }
+
+  .countdown-title {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    color: var(--warm-white);
+    margin-bottom: 0.75rem;
+  }
+
+  .countdown-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .risk-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(196,122,53,0.12);
+    border: 1px solid rgba(196,122,53,0.3);
+    color: var(--copper-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-top: 1rem;
+  }
+
+  /* ─── APPROACH ─── */
+  #approach { background: var(--coal); }
+
+  .approach-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+
+  .approach-card:hover { border-color: var(--copper); transform: translateY(-4px); }
+
+  .approach-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--copper), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .approach-card:hover::after { opacity: 1; }
+
+  .card-num {
+    font-family: var(--font-display);
+    font-size: 48px;
+    color: rgba(196,122,53,0.2);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .card-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    color: var(--warm-white);
+    margin-bottom: 0.75rem;
+  }
+
+  .card-body {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .card-tag {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--copper);
+    border-bottom: 1px solid var(--copper);
+    padding-bottom: 2px;
+  }
+
+  /* ─── AI / INNOVATION ─── */
+  #innovation {
+    background: var(--charcoal);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ai-feature {
+    display: grid; grid-template-columns: 80px 1fr;
+    gap: 1.5rem; align-items: start;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ai-feature:last-child { border-bottom: none; }
+
+  .ai-icon-box {
+    width: 56px; height: 56px;
+    background: rgba(196,122,53,0.1);
+    border: 1px solid rgba(196,122,53,0.25);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .ai-icon {
+    font-size: 22px;
+  }
+
+  .ai-name {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--warm-white);
+    margin-bottom: 6px;
+  }
+
+  .ai-name span {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--copper);
+    letter-spacing: 0.02em;
+  }
+
+  .ai-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .ai-result {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--copper-light);
+  }
+
+  .innovation-right {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2.5rem;
+  }
+
+  .inno-metric {
+    text-align: center;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .inno-metric:last-child { border-bottom: none; }
+
+  .inno-num {
+    font-family: var(--font-display);
+    font-size: 52px;
+    color: var(--copper);
+    line-height: 1;
+    display: block;
+  }
+
+  .inno-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── CREDENTIALS ─── */
+  #credentials { background: var(--coal); }
+
+  .cred-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+
+  .cred-cell {
+    background: var(--charcoal);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: background 0.2s;
+  }
+
+  .cred-cell:hover { background: var(--surface); }
+
+  .cred-num {
+    font-family: var(--font-display);
+    font-size: 40px;
+    color: var(--copper);
+    line-height: 1;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .cred-label {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ─── CASE STUDIES ─── */
+  #references {
+    background: var(--charcoal);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ref-card {
+    background: var(--coal);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .ref-card:hover { border-color: var(--copper); }
+
+  .ref-industry {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 0.5rem;
+  }
+
+  .ref-client {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    color: var(--warm-white);
+    margin-bottom: 0.75rem;
+  }
+
+  .ref-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .ref-outcomes {
+    list-style: none;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+
+  .ref-outcomes li {
+    font-size: 13px;
+    color: var(--off-white);
+    padding: 4px 0;
+    display: flex; align-items: baseline; gap: 8px;
+  }
+
+  .ref-outcomes li::before {
+    content: '→';
+    color: var(--copper);
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  /* ─── INVESTMENT ─── */
+  #investment { background: var(--coal); }
+
+  .investment-table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 2rem;
+  }
+
+  .inv-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .inv-table th {
+    background: var(--surface);
+    padding: 12px 20px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .inv-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    color: var(--off-white);
+  }
+
+  .inv-table tr:last-child td { border-bottom: none; }
+
+  .inv-table tr:hover td { background: var(--surface); }
+
+  .inv-amount {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--copper);
+  }
+
+  .inv-amount.negative { color: #6DBE9A; }
+
+  .inv-total-row td {
+    background: rgba(196,122,53,0.08);
+    font-weight: 600;
+    color: var(--warm-white);
+    border-top: 1px solid var(--copper);
+  }
+
+  .commitment-cards {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .commit-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--copper);
+    border-radius: 4px;
+    padding: 1.75rem;
+    transition: transform 0.2s;
+  }
+
+  .commit-card:hover { transform: translateY(-3px); }
+
+  .commit-amount {
+    font-family: var(--font-display);
+    font-size: 36px;
+    color: var(--copper);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .commit-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--warm-white);
+    margin-bottom: 8px;
+  }
+
+  .commit-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ─── WHY ACN ─── */
+  #why {
+    background: var(--charcoal);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+
+  .why-card {
+    background: var(--coal);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+
+  .why-card:hover { border-color: var(--copper); transform: translateY(-4px); }
+
+  .why-card.featured {
+    border-color: var(--copper);
+    background: rgba(196,122,53,0.06);
+  }
+
+  .why-badge {
+    position: absolute; top: -1px; right: 1.5rem;
+    background: var(--copper);
+    color: var(--coal);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 0 0 4px 4px;
+  }
+
+  .why-icon { font-size: 28px; margin-bottom: 1rem; display: block; }
+
+  .why-title {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: var(--warm-white);
+    margin-bottom: 0.75rem;
+  }
+
+  .why-body {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* ─── NEXT STEPS ─── */
+  #nextsteps {
+    background: var(--coal);
+    text-align: center;
+    padding: 8rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #nextsteps::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(196,122,53,0.08) 0%, transparent 70%);
+  }
+
+  .nextsteps-title {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 6vw, 80px);
+    color: var(--warm-white);
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .nextsteps-title span { color: var(--copper); }
+
+  .nextsteps-sub {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .steps-timeline {
+    display: flex; justify-content: center; gap: 0;
+    margin: 3rem 0;
+    position: relative;
+  }
+
+  .steps-timeline::before {
+    content: '';
+    position: absolute; top: 28px; left: 10%; right: 10%;
+    height: 1px; background: var(--border);
+    z-index: 0;
+  }
+
+  .step-item {
+    flex: 1; max-width: 200px;
+    text-align: center;
+    position: relative; z-index: 1;
+  }
+
+  .step-dot {
+    width: 56px; height: 56px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--copper);
+    margin: 0 auto 1rem;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .step-item:hover .step-dot {
+    border-color: var(--copper);
+    background: rgba(196,122,53,0.12);
+  }
+
+  .step-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--off-white);
+    margin-bottom: 4px;
+  }
+
+  .step-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .cta-group {
+    display: flex; gap: 1rem; justify-content: center; align-items: center;
+    position: relative;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .footer-note {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-note strong { color: var(--copper); }
+
+  /* ─── ANIMATIONS ─── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── DOWNTIME BADGE ─── */
+  .downtime-promise {
+    background: rgba(196,122,53,0.08);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    margin-top: 2rem;
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+
+  .downtime-num {
+    font-family: var(--font-display);
+    font-size: 64px;
+    color: var(--copper);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .downtime-text strong {
+    font-size: 16px; font-weight: 600;
+    color: var(--warm-white); display: block; margin-bottom: 4px;
+  }
+
+  .downtime-text p {
+    font-size: 13px; color: var(--muted); line-height: 1.6;
+  }
+
+  /* ─── DIVIDER ─── */
+  .copper-divider {
+    height: 2px;
+    background: linear-gradient(90deg, var(--copper), transparent);
+    margin: 0;
+  }
+
+  /* ─── COMPARISON TABLE ─── */
+  .compare-row {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 0; padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    transition: background 0.2s;
+  }
+
+  .compare-row:hover { background: rgba(196,122,53,0.04); }
+
+  .compare-row.header {
+    background: var(--surface);
+    padding: 12px 20px;
+  }
+
+  .compare-wrap {
+    border: 1px solid var(--border);
+    border-radius: 4px; overflow: hidden;
+    margin-top: 2rem;
+  }
+
+  .compare-label { font-size: 13px; color: var(--off-white); }
+  .compare-label.header { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+  .compare-cell { text-align: center; font-size: 13px; }
+  .compare-cell.header { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .compare-cell.acn { color: var(--copper); font-weight: 600; }
+  .compare-cell.no { color: #666; }
+  .check { color: var(--copper); font-size: 16px; }
+  .cross { color: #555; font-size: 16px; }
+
+  .acn-header { color: var(--copper) !important; }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 100px 1.5rem 60px; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 4rem 1.5rem; }
+    .two-col, .three-col, .why-grid, .cred-grid { grid-template-columns: 1fr; }
+    .cred-grid { grid-template-columns: repeat(2, 1fr); }
+    .commitment-cards { grid-template-columns: 1fr; }
+    .compare-row { grid-template-columns: 1.5fr 1fr 1fr 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="acn-logo">ACCENTURE <span>></span></div>
+    <div class="nav-divider"></div>
+    <div class="nav-client">DURACELL</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#challenge">The Moment</a></li>
+    <li><a href="#approach">Our Approach</a></li>
+    <li><a href="#innovation">AI Tools</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#investment">Investment</a></li>
+    <li><a href="#nextsteps" class="nav-cta">Next Steps</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-bg"></div>
+
+  <div class="hero-eyebrow reveal">SAP S/4HANA Technical Migration · 2026</div>
+
+  <h1 class="hero-headline reveal reveal-delay-1">
+    POWERED TO<br>
+    <span class="copper">LEAD.</span><br>
+    BUILT TO LAST.
+  </h1>
+
+  <p class="hero-sub reveal reveal-delay-2">
+    Accenture brings Duracell the deepest SAP S/4HANA brownfield expertise on the market — backed by a dedicated Philippines COE, AI-powered delivery, and a genuine partnership investment in your future.
+  </p>
+
+  <div class="hero-actions reveal reveal-delay-3">
+    <a href="#approach" class="btn-primary">See Our Solution</a>
+    <a href="#nextsteps" class="btn-ghost">Jump to Next Steps</a>
+  </div>
+
+  <div class="hero-stats reveal reveal-delay-4">
+    <div class="hero-stat">
+      <span class="stat-number" data-target="88000">0</span>
+      <span class="stat-label">SAP Practitioners Globally</span>
+    </div>
+    <div class="hero-stat">
+      <span class="stat-number" data-target="41000">0</span>
+      <span class="stat-label">S/4HANA Practitioners</span>
+    </div>
+    <div class="hero-stat">
+      <span class="stat-number" data-target="1100">0</span>
+      <span class="stat-label">S/4 Projects Completed</span>
+    </div>
+    <div class="hero-stat">
+      <span class="stat-number" data-target="120">0</span>
+      <span class="stat-label">SAP Awards in 5 Years</span>
+    </div>
+  </div>
+</section>
+
+<div class="copper-divider"></div>
+
+<!-- CHALLENGE -->
+<section id="challenge">
+  <div class="urgency-bar">
+    <span class="urgency-icon">⚡</span>
+    <div class="urgency-text">
+      <span>December 31, 2027:</span> SAP ECC mainstream maintenance ends. The clock is running.
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="section-eyebrow reveal">The Moment</div>
+      <h2 class="section-title reveal reveal-delay-1">
+        Duracell stands at a <em>defining inflection.</em>
+      </h2>
+      <p class="section-body reveal reveal-delay-2">
+        Your ECC instance — carved out from P&G at the 2016 Berkshire Hathaway acquisition and running on SAP HANA Enterprise Cloud — is a proven, stable foundation. The question is not whether to migrate. It's whether to do it on your terms, or under pressure.
+      </p>
+      <div class="downtime-promise reveal reveal-delay-3">
+        <div class="downtime-num">&lt;48h</div>
+        <div class="downtime-text">
+          <strong>Business downtime commitment</strong>
+          <p>Accenture's S/4HANA Conversion Factory has delivered sub-48-hour cutover windows — including 99.95% precision on our own internal migration across 850+ company codes.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="countdown-box reveal">
+        <div class="countdown-label">Risk #1</div>
+        <div class="countdown-title">The 2027 Deadline Is Real</div>
+        <div class="countdown-desc">An S/4HANA migration of Duracell's scale takes 12–18 months. Starting in H2 2026 means compressing that timeline. SAP consulting rates are projected to spike 10–20% in 2027 as demand surges — and top talent becomes 3× oversubscribed. The cost of delay is quantifiable.</div>
+        <div class="risk-pill">⚠ Rates increasing now</div>
+      </div>
+      <div class="countdown-box reveal reveal-delay-1">
+        <div class="countdown-label">Risk #2</div>
+        <div class="countdown-title">Margin Pressure Demands ERP Action</div>
+        <div class="countdown-desc">Berkshire Hathaway's FY25 10-K specifically cites lower gross margins and higher SG&A at Duracell. S/4HANA's real-time profitability analysis, automated financial close, and supply chain optimization deliver measurable EBITDA impact — not someday, but in year one post-go-live.</div>
+        <div class="risk-pill">⚠ CFO priority</div>
+      </div>
+      <div class="countdown-box reveal reveal-delay-2">
+        <div class="countdown-label">Risk #3</div>
+        <div class="countdown-title">Your Competitors Have Already Moved</div>
+        <div class="countdown-desc">P&G (Duracell's former parent) is consolidating 10 regional SAP landscapes to S/4HANA now. Henkel, Panasonic, and Unilever are live. Every quarter on ECC is a quarter without SAP Joule, embedded AI analytics, or modern supply chain intelligence.</div>
+        <div class="risk-pill">⚠ Competitive gap widening</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach">
+  <div class="section-eyebrow reveal">Our Approach</div>
+  <h2 class="section-title reveal reveal-delay-1">
+    The <em>Smart()field</em> difference — not greenfield, not pure brownfield.
+  </h2>
+  <p class="section-body reveal reveal-delay-2" style="margin-bottom: 3rem;">
+    Accenture's proprietary Smart()field methodology breaks the binary. Instead of converting everything or rebuilding everything, we work with Duracell to selectively identify what to carry forward, what to optimize, and what to innovate — simultaneously.
+  </p>
+
+  <div class="three-col" style="margin-bottom: 3rem;">
+    <div class="approach-card reveal">
+      <div class="card-num">01</div>
+      <div class="card-title">Philippines S/4 Migration COE</div>
+      <div class="card-body">A dedicated Center of Excellence integrated with your existing AMS team. Deep brownfield specialists focused on your specific landscape: ECC modules including Core, IBP, RTR/Vertex/OTC/OD, and SAP Bolt-Ons. Onshore US resources anchor the high-risk areas — vendors, integrations, custom objects, OCM, HANA side car.</div>
+      <span class="card-tag">Delivery Model</span>
+    </div>
+    <div class="approach-card reveal reveal-delay-1">
+      <div class="card-num">02</div>
+      <div class="card-title">Selective Migration Strategy</div>
+      <div class="card-body">Your historical transactional data, proven configurations, and years of business intelligence transfer intact. Only deprecated objects, legacy customizations, and technical debt get retired. The result: brownfield speed at 30–50% lower cost than greenfield, with S/4HANA's full innovation capability unlocked from day one.</div>
+      <span class="card-tag">Smart()field</span>
+    </div>
+    <div class="approach-card reveal reveal-delay-2">
+      <div class="card-num">03</div>
+      <div class="card-title">Clean Core as Liberation</div>
+      <div class="card-body">Your custom code doesn't disappear — it migrates to SAP BTP as cloud-native side-by-side extensions. The S/4HANA core stays clean and upgrade-ready. Accenture has already invested $500K toward cleaning Duracell's SAP core for S/4 readiness, covering unicode readiness, legacy debt clean-up, data assessment and volume reduction.</div>
+      <span class="card-tag">$500K Invested</span>
+    </div>
+  </div>
+
+  <div class="compare-wrap reveal">
+    <div class="compare-row header">
+      <div class="compare-label header">Consideration</div>
+      <div class="compare-cell header acn-header">Accenture Smart()field</div>
+      <div class="compare-cell header">Pure Greenfield</div>
+      <div class="compare-cell header">Pure Brownfield</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-label">Historical data preserved</div>
+      <div class="compare-cell acn"><span class="check">✓</span> Fully</div>
+      <div class="compare-cell"><span class="cross">✗</span> Lost</div>
+      <div class="compare-cell"><span class="check">✓</span> Fully</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-label">Process optimization during migration</div>
+      <div class="compare-cell acn"><span class="check">✓</span> Selective</div>
+      <div class="compare-cell"><span class="check">✓</span> Full rebuild</div>
+      <div class="compare-cell"><span class="cross">✗</span> Carry-over only</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-label">Typical timeline (Duracell scale)</div>
+      <div class="compare-cell acn">12–15 months</div>
+      <div class="compare-cell no">18–24 months</div>
+      <div class="compare-cell no">12–15 months</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-label">Cost vs. baseline</div>
+      <div class="compare-cell acn">Optimal</div>
+      <div class="compare-cell no">+60–100%</div>
+      <div class="compare-cell no">Baseline</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-label">Innovation enablement post go-live</div>
+      <div class="compare-cell acn"><span class="check">✓</span> Immediate</div>
+      <div class="compare-cell"><span class="check">✓</span> Immediate</div>
+      <div class="compare-cell"><span class="check">✓</span> Immediate</div>
+    </div>
+    <div class="compare-row" style="border-bottom:none;">
+      <div class="compare-label">Technical debt retired</div>
+      <div class="compare-cell acn"><span class="check">✓</span> Selective</div>
+      <div class="compare-cell"><span class="check">✓</span> All</div>
+      <div class="compare-cell"><span class="cross">✗</span> Carried forward</div>
+    </div>
+  </div>
+</section>
+
+<!-- INNOVATION -->
+<section id="innovation">
+  <div class="two-col">
+    <div>
+      <div class="section-eyebrow reveal">AI & Agentic Tools</div>
+      <h2 class="section-title reveal reveal-delay-1">
+        We don't just talk about <em>Gen AI.</em> We ship it.
+      </h2>
+      <p class="section-body reveal reveal-delay-2" style="margin-bottom: 2rem;">
+        Accenture's AI accelerators are embedded in delivery — not bolted on as a pilot. For Duracell's migration, this means faster timelines, fewer consultant hours, and higher quality outcomes on every workstream.
+      </p>
+
+      <div class="ai-feature reveal">
+        <div class="ai-icon-box"><span class="ai-icon">🧠</span></div>
+        <div>
+          <div class="ai-name"><span>GenWizard</span> — AI Delivery Platform</div>
+          <div class="ai-desc">Accenture's full-suite Gen AI platform with 2,000+ AI assets and 250+ patents. For Duracell: auto-generates ABAP code fixes for custom code remediation, creates test scripts, reverse-engineers undocumented legacy code, and establishes a living knowledge base of your SAP landscape from day one.</div>
+          <div class="ai-result">→ ~30% timeline compression on delivery</div>
+        </div>
+      </div>
+
+      <div class="ai-feature reveal reveal-delay-1">
+        <div class="ai-icon-box"><span class="ai-icon">⚙️</span></div>
+        <div>
+          <div class="ai-name"><span>OpErA</span> — Optimize · Eradicate · Automate</div>
+          <div class="ai-desc">Accenture's data-driven AMS optimization framework. Based on analysis of Duracell's 8,652 annual incidents, we've identified that 50.4% are repetitive — and 45–51% can be automated. OpErA systematically eliminates ticket volume and reduces support effort by 43% over 5 years, from 41.8 FTEs to 24.2 FTEs.</div>
+          <div class="ai-result">→ 43% productivity improvement in 5 years</div>
+        </div>
+      </div>
+
+      <div class="ai-feature reveal reveal-delay-2">
+        <div class="ai-icon-box"><span class="ai-icon">🔄</span></div>
+        <div>
+          <div class="ai-name"><span>Data Conversion Manager</span> — AI-Powered Migration</div>
+          <div class="ai-desc">Gen AI reinvents data migration for Duracell's brownfield conversion. Auto-maps source-to-target fields, generates transformation rules by analyzing sample data, and provides a plain-language AI assistant for refining conversions. Eliminates weeks of manual data mapping effort.</div>
+          <div class="ai-result">→ Eliminates manual field mapping</div>
+        </div>
+      </div>
+
+      <div class="ai-feature reveal reveal-delay-3">
+        <div class="ai-icon-box"><span class="ai-icon">🤖</span></div>
+        <div>
+          <div class="ai-name"><span>SAP Joule</span> — Intelligent Enterprise</div>
+          <div class="ai-desc">Post go-live, Duracell gains access to SAP's native Gen AI copilot embedded across all S/4HANA modules. Accenture is co-developing Joule capabilities with SAP — including ABAP code generation, unit test creation, and cross-functional AI agents. Your team works smarter from day one of production.</div>
+          <div class="ai-result">→ 40% faster ABAP interpretation</div>
+        </div>
+      </div>
+
+      <div class="ai-feature reveal reveal-delay-4" style="border-bottom:none;">
+        <div class="ai-icon-box"><span class="ai-icon">📡</span></div>
+        <div>
+          <div class="ai-name">Continuous AI Innovation Commitment</div>
+          <div class="ai-desc">Accenture will continuously evaluate new tools and agents as they emerge — even after migration starts. Our agentic framework is plug-and-play by design. New capabilities from SAP Business AI, Anthropic, OpenAI, and Accenture Labs are evaluated quarterly and integrated where they create value for Duracell.</div>
+          <div class="ai-result">→ Innovation embedded, not episodic</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="innovation-right reveal">
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--copper); margin-bottom:1.5rem;">By The Numbers — Duracell Ticket Analysis</div>
+        <div class="inno-metric">
+          <span class="inno-num">8,652</span>
+          <div class="inno-label">Annual Incidents Analyzed by Accenture</div>
+        </div>
+        <div class="inno-metric">
+          <span class="inno-num">50.4%</span>
+          <div class="inno-label">Repetitive Tickets — Automation Target</div>
+        </div>
+        <div class="inno-metric">
+          <span class="inno-num">45–51%</span>
+          <div class="inno-label">Incident Reduction Potential via OpErA</div>
+        </div>
+        <div class="inno-metric">
+          <span class="inno-num">43%</span>
+          <div class="inno-label">Productivity Improvement Over 5 Years</div>
+        </div>
+        <div class="inno-metric" style="border-bottom:none;">
+          <span class="inno-num">~30%</span>
+          <div class="inno-label">Delivery Acceleration via GenWizard</div>
+        </div>
+
+        <div style="margin-top:2rem; padding:1.5rem; background:rgba(196,122,53,0.08); border:1px solid var(--border); border-radius:4px;">
+          <div style="font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--copper); margin-bottom:0.75rem;">SAP Innovation — S/4HANA Only</div>
+          <p style="font-size:13px; color:var(--muted); line-height:1.75;">Every new SAP capability — Joule, embedded analytics, AI-driven supply chain, SAP Datasphere — is S/4HANA exclusive. Duracell on ECC is locked out of SAP's entire AI roadmap. Migration is not a maintenance project. It's the key to everything SAP is building next.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="credentials">
+  <div class="section-eyebrow reveal">Why Accenture</div>
+  <h2 class="section-title reveal reveal-delay-1">
+    The world's <em>#1 SAP partner.</em><br>Named so by every analyst that matters.
+  </h2>
+  <p class="section-body reveal reveal-delay-2">
+    HFS Research. Gartner Magic Quadrant. Everest Group PEAK Matrix. Forrester Wave. Accenture leads all of them — not by a small margin, but decisively. This is what 40+ years of co-innovation with SAP looks like.
+  </p>
+
+  <div class="cred-grid reveal reveal-delay-3">
+    <div class="cred-cell">
+      <span class="cred-num">88K+</span>
+      <div class="cred-label">SAP Practitioners Globally</div>
+    </div>
+    <div class="cred-cell">
+      <span class="cred-num">41K+</span>
+      <div class="cred-label">S/4HANA Practitioners</div>
+    </div>
+    <div class="cred-cell">
+      <span class="cred-num">5,000+</span>
+      <div class="cred-label">CG&S SAP Consultants</div>
+    </div>
+    <div class="cred-cell">
+      <span class="cred-num">1,700+</span>
+      <div class="cred-label">SAP Projects Per Year</div>
+    </div>
+    <div class="cred-cell">
+      <span class="cred-num">40+</span>
+      <div class="cred-label">Years of SAP Partnership</div>
+    </div>
+    <div class="cred-cell">
+      <span class="cred-num">120+</span>
+      <div class="cred-label">SAP Awards in 5 Years</div>
+    </div>
+    <div class="cred-cell">
+      <span class="cred-num">49</span>
+      <div class="cred-label">SAP Pinnacle Awards</div>
+    </div>
+    <div class="cred-cell">
+      <span class="cred-num">#1</span>
+      <div class="cred-label">Global Revenue Partner</div>
+    </div>
+  </div>
+
+  <div style="margin-top:3rem; display:grid; grid-template-columns: repeat(3,1fr); gap:1.5rem;">
+    <div class="approach-card reveal" style="text-align:center;">
+      <div style="font-size:13px; font-weight:600; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.75rem;">Gartner</div>
+      <div style="font-family:var(--font-serif); font-size:18px; color:var(--warm-white);">Magic Quadrant Leader</div>
+      <div style="font-size:13px; color:var(--muted); margin-top:6px;">SAP S/4HANA Application Services — 4 consecutive years</div>
+    </div>
+    <div class="approach-card reveal reveal-delay-1" style="text-align:center;">
+      <div style="font-size:13px; font-weight:600; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.75rem;">Forrester</div>
+      <div style="font-family:var(--font-serif); font-size:18px; color:var(--warm-white);">Wave Leader — #1 Current Offering</div>
+      <div style="font-size:13px; color:var(--muted); margin-top:6px;">"Unmatched depth and scale in SAP" — Q2 2022</div>
+    </div>
+    <div class="approach-card reveal reveal-delay-2" style="text-align:center;">
+      <div style="font-size:13px; font-weight:600; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.75rem;">HFS Research</div>
+      <div style="font-family:var(--font-serif); font-size:18px; color:var(--warm-white);">Top 10 SAP S/4HANA Services</div>
+      <div style="font-size:13px; color:var(--muted); margin-top:6px;">Global Services Market — SAP S/4HANA 2022</div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references">
+  <div class="section-eyebrow reveal">Similar Work</div>
+  <h2 class="section-title reveal reveal-delay-1">
+    We've done this before.<br>At scale, on time, <em>with proof.</em>
+  </h2>
+  <p class="section-body reveal reveal-delay-2" style="margin-bottom: 3rem;">
+    Below are the engagements most directly comparable to Duracell's brownfield S/4HANA migration — same industry profile, same technical complexity, same urgency.
+  </p>
+
+  <div class="three-col">
+    <div class="ref-card reveal">
+      <div class="ref-industry">Consumer Goods · Smart()field</div>
+      <div class="ref-client">The Body Shop</div>
+      <div class="ref-desc">Massive 6TB brownfield migration across all global markets. Single weekend cutover including 50 application switchovers and 200 integration points — zero business disruption. Direct peer-to-peer reference available.</div>
+      <ul class="ref-outcomes">
+        <li>6TB of data migrated in a single weekend</li>
+        <li>200 integration points switched without incident</li>
+        <li>Smart()field + myConcerto platform</li>
+      </ul>
+    </div>
+    <div class="ref-card reveal reveal-delay-1">
+      <div class="ref-industry">Consumer Packaged Goods</div>
+      <div class="ref-client">The Hershey Company</div>
+      <div class="ref-desc">$7.4B CPG manufacturer selected Accenture to implement SAP S/4HANA across manufacturing and supply chain — directly comparable profile to Duracell in size, complexity, and retail channel mix.</div>
+      <ul class="ref-outcomes">
+        <li>Manufacturing & supply chain in scope</li>
+        <li>Complex retail channel management</li>
+        <li>Multi-site global rollout approach</li>
+      </ul>
+    </div>
+    <div class="ref-card reveal reveal-delay-2">
+      <div class="ref-industry">Manufacturing · Brownfield</div>
+      <div class="ref-client">Global Tire Manufacturer</div>
+      <div class="ref-desc">Consolidated 23 separate ERP systems into a single S/4HANA instance in just 4.5 months. Remediated ~300 custom programs with 5 mock conversions. Demonstrates Accenture's Conversion Factory speed.</div>
+      <ul class="ref-outcomes">
+        <li>23 ERP instances → 1 in 4.5 months</li>
+        <li>~300 custom programs remediated</li>
+        <li>5 practice conversions before go-live</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem; padding:2rem; background:var(--surface); border:1px solid var(--border); border-radius:4px;" class="reveal">
+    <div style="font-size:11px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--copper); margin-bottom:1rem;">Accenture's Own Internal Migration — The Hardest Reference We Have</div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:2rem;">
+      <div><div style="font-family:var(--font-display); font-size:32px; color:var(--copper); line-height:1;">99.95%</div><div style="font-size:12px; color:var(--muted);">Cutover precision</div></div>
+      <div><div style="font-family:var(--font-display); font-size:32px; color:var(--copper); line-height:1;">850+</div><div style="font-size:12px; color:var(--muted);">Company codes</div></div>
+      <div><div style="font-family:var(--font-display); font-size:32px; color:var(--copper); line-height:1;">21%</div><div style="font-size:12px; color:var(--muted);">Custom code removed</div></div>
+      <div><div style="font-family:var(--font-display); font-size:32px; color:var(--copper); line-height:1;">2 days</div><div style="font-size:12px; color:var(--muted);">Finance close accelerated</div></div>
+    </div>
+    <div style="font-size:13px; color:var(--muted); margin-top:1rem; line-height:1.7;">We ran our own S/4HANA migration across $65B annual revenue, 59 global locations, and 990,000+ client invoices per year using the same methodology and tools we're bringing to Duracell. We know exactly what you'll face — because we faced it ourselves.</div>
+  </div>
+</section>
+
+<!-- INVESTMENT -->
+<section id="investment">
+  <div class="section-eyebrow reveal">Partnership Investment</div>
+  <h2 class="section-title reveal reveal-delay-1">
+    Accenture is investing <em>~$2 million</em><br>in Duracell's success.
+  </h2>
+  <p class="section-body reveal reveal-delay-2">
+    This is not a standard engagement. Our commitment table below reflects real dollars Accenture puts at risk — before you sign — because we believe in this partnership and the value it creates.
+  </p>
+
+  <div class="commitment-cards reveal reveal-delay-3">
+    <div class="commit-card">
+      <div class="commit-amount">$880K</div>
+      <div class="commit-title">Transition Investment</div>
+      <div class="commit-desc">Accenture invests in the full 3-month transition period — covering intake of new scope areas not currently managed by the Accenture AMS team. Zero transition cost to Duracell.</div>
+    </div>
+    <div class="commit-card">
+      <div class="commit-amount">$600K</div>
+      <div class="commit-title">Accenture Tools & Assets</div>
+      <div class="commit-desc">GenWizard, automation tools, OpErA analytics, and all Accenture accelerators deployed to run Duracell operations — at zero additional cost to Duracell throughout the engagement.</div>
+    </div>
+    <div class="commit-card">
+      <div class="commit-amount">$500K</div>
+      <div class="commit-title">SAP Clean Core / S/4 Readiness</div>
+      <div class="commit-desc">Accenture will invest $500K during 2025/2026 toward cleaning Duracell's SAP core for S/4 readiness — covering unicode readiness, legacy debt, customization reduction, security, data assessment, and data volumes. Jointly governed.</div>
+    </div>
+    <div class="commit-card">
+      <div class="commit-amount">$75K</div>
+      <div class="commit-title">Business KPI Foundation</div>
+      <div class="commit-desc">Expert investment from Accenture's Value-Led AM practice to help Duracell define and implement business KPIs across the most impactful value streams — moving from IT SLA metrics to outcome-based measurement.</div>
+    </div>
+  </div>
+
+  <div class="investment-table-wrap reveal" style="margin-top:3rem;">
+    <table class="inv-table">
+      <thead>
+        <tr>
+          <th>Service Category</th>
+          <th>Year 1</th>
+          <th>Year 2</th>
+          <th>Year 3</th>
+          <th>Year 4</th>
+          <th>Year 5</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AMS Services</td>
+          <td>$3.26M</td>
+          <td>$2.84M</td>
+          <td>$2.18M</td>
+          <td>$1.98M</td>
+          <td>$1.87M</td>
+          <td><span class="inv-amount">$12.13M</span></td>
+        </tr>
+        <tr>
+          <td>Enhancements</td>
+          <td>$1.91M</td>
+          <td>$1.81M</td>
+          <td>$1.69M</td>
+          <td>$1.64M</td>
+          <td>$1.61M</td>
+          <td><span class="inv-amount">$8.66M</span></td>
+        </tr>
+        <tr>
+          <td>Transition Cost</td>
+          <td>$0.88M</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td><span class="inv-amount">$0.88M</span></td>
+        </tr>
+        <tr>
+          <td style="color:#6DBE9A;">Accenture Investment (Transition)</td>
+          <td style="color:#6DBE9A;">($0.88M)</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td><span class="inv-amount negative">($0.88M)</span></td>
+        </tr>
+        <tr class="inv-total-row">
+          <td><strong>Total 5-Year Engagement</strong></td>
+          <td colspan="5"></td>
+          <td><span class="inv-amount" style="font-size:28px;">$20.79M</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="font-size:11px; color:var(--muted); margin-top:0.75rem; padding:0 0.5rem;">* Figures in millions USD. Accenture reserves the right to modify pricing based on completion of due diligence activities. Pricing excludes taxes and out-of-pocket expenses.</div>
+</section>
+
+<!-- WHY ACN -->
+<section id="why">
+  <div class="section-eyebrow reveal">The Accenture Difference</div>
+  <h2 class="section-title reveal reveal-delay-1">
+    Why Accenture, specifically, <em>for Duracell.</em>
+  </h2>
+  <p class="section-body reveal reveal-delay-2" style="margin-bottom:0;">
+    Scale matters. But so does fit. Here's why the combination of global depth and Duracell-specific knowledge makes Accenture the partner no competitor can replicate.
+  </p>
+
+  <div class="why-grid">
+    <div class="why-card featured reveal">
+      <div class="why-badge">Unique to Accenture</div>
+      <span class="why-icon">🏭</span>
+      <div class="why-title">We Know Your SAP Landscape</div>
+      <div class="why-body">We've been your AMS team. We've analyzed every one of your 8,652 annual incidents, mapped your full application portfolio from SAP Core through IBP to Oracle HCM, and already invested $500K cleaning your core for S/4 readiness. No competitor walks in knowing this much about Duracell's actual environment.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <span class="why-icon">🤝</span>
+      <div class="why-title">40+ Year SAP Co-Innovation Alliance</div>
+      <div class="why-body">Accenture doesn't just implement SAP — we co-develop it. 80+ products jointly built, early access to roadmap features, and a formal Gen AI collaboration expanding in 2025–2026. When SAP builds something new, Accenture shapes it. When you go live, you get it first.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <span class="why-icon">⚡</span>
+      <div class="why-title">Conversion Factory — Not a Project</div>
+      <div class="why-body">Accenture's S/4HANA Conversion Factory is an industrialized delivery engine — standardized playbooks, 10+ proprietary accelerators, and proven practice conversion methodology. It's the difference between a project team learning on your dime and a machine that's done this 1,100+ times.</div>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🌐</span>
+      <div class="why-title">Global Scale, Local Delivery</div>
+      <div class="why-body">88,000 SAP practitioners means we staff your US plants, Belgian manufacturing sites, China operations, and Spain shared services simultaneously — without bottlenecks. When 2027 pressure intensifies, Accenture has the depth to absorb it. Competitors with 30,000 practitioners will struggle.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <span class="why-icon">📊</span>
+      <div class="why-title">Business-Outcome Governance</div>
+      <div class="why-body">Accenture is moving Duracell from IT SLA metrics to business KPI measurement — supplier on-time delivery, order-to-cash cycle time, financial close accuracy. Our 360° Value approach means our success is tied to your P&L, not just ticket closure rates.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <span class="why-icon">🔮</span>
+      <div class="why-title">Consumer Goods Industry Depth</div>
+      <div class="why-body">5,000+ CG&S SAP consultants. 200+ CG&S clients. Industry-specific S/4HANA templates for manufacturing, demand sensing, revenue growth management, and ESG reporting. Accenture has run more consumer goods S/4HANA migrations than any other firm on earth.</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT STEPS -->
+<section id="nextsteps">
+  <div class="nextsteps-title reveal">
+    LET'S BUILD<br>
+    <span>WHAT'S NEXT.</span>
+  </div>
+  <p class="nextsteps-sub reveal reveal-delay-1">
+    The orals session is the beginning. Here's what we propose as the path from today to a confirmed partnership.
+  </p>
+
+  <div class="steps-timeline reveal reveal-delay-2">
+    <div class="step-item">
+      <div class="step-dot">01</div>
+      <div class="step-label">Orals Session</div>
+      <div class="step-desc">Confirm understanding, demo tools, align on scope</div>
+    </div>
+    <div class="step-item">
+      <div class="step-dot">02</div>
+      <div class="step-label">Due Diligence</div>
+      <div class="step-desc">Technical assessment, code profiler, data volume review</div>
+    </div>
+    <div class="step-item">
+      <div class="step-dot">03</div>
+      <div class="step-label">JTP Kickoff</div>
+      <div class="step-desc">Joint Transition Planning — governance, KT sequencing</div>
+    </div>
+    <div class="step-item">
+      <div class="step-dot">04</div>
+      <div class="step-label">Contract Signing</div>
+      <div class="step-desc">Finalize SOW, staffing, commercial terms</div>
+    </div>
+    <div class="step-item">
+      <div class="step-dot">05</div>
+      <div class="step-label">Migration Launch</div>
+      <div class="step-desc">COE activated, practice conversions begin, AMS transition</div>
+    </div>
+  </div>
+
+  <div class="cta-group reveal reveal-delay-3">
+    <a href="mailto:duracell@accenture.com" class="btn-primary">Schedule the Orals Session</a>
+    <a href="#challenge" class="btn-ghost">Review the Case Again</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-note">
+    <strong>Accenture × Duracell</strong> — SAP S/4HANA Technical Migration · Orals Presentation 2026 · Confidential & Proprietary
+  </div>
+  <div class="footer-note">
+    © 2024 Accenture. All rights reserved. Internal pursuit document — not for distribution.
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const duration = 1800;
+    const start = performance.now();
+    function update(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = Math.round(eased * target);
+      el.textContent = value.toLocaleString() + (target >= 1000 ? '+' : '');
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  const statNums = document.querySelectorAll('.stat-number[data-target]');
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(e.target);
+        statsObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  statNums.forEach(el => statsObserver.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.background = window.scrollY > 50
+      ? 'rgba(17,16,16,0.97)'
+      : 'rgba(17,16,16,0.9)';
+  });
+
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add('visible');
+      }
+    });
+  }, 100);
+</script>
+</body>
+</html>
